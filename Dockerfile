@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build
 
 # Production stage for FastAPI
-FROM python:3.9-slim
+FROM python:3.11-slim
 WORKDIR /app
 
 # Install backend dependencies
