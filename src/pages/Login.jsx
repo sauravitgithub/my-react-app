@@ -21,7 +21,7 @@ function Login() {
   };
 
   // ✅ API URL
-  const API_URL = "http://localhost:8000";
+  const API_URL = "";
 
   // ✅ Handle Registration - Backend First
   const handleRegister = async (e) => {

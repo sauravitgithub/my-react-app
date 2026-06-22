@@ -45,7 +45,7 @@ function Leads() {
   const fetchLeads = async () => {
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:8000/api/leads");
+      const response = await fetch("/api/leads");
       if (response.ok) {
         const data = await response.json();
         setLeads(data);
@@ -108,11 +108,11 @@ function Leads() {
     e.preventDefault();
     setLoading(true);
     try {
-      let url = "http://localhost:8000/api/leads";
+      let url = "/api/leads";
       let method = "POST";
 
       if (isEditing) {
-        url = `http://localhost:8000/api/leads/${editId}`;
+        url = `/api/leads/${editId}`;
         method = "PUT";
       }
 
@@ -184,7 +184,7 @@ function Leads() {
   const deleteLead = async (id) => {
     if (window.confirm("⚠️ Are you sure you want to delete this lead?")) {
       try {
-        const response = await fetch(`http://localhost:8000/api/leads/${id}`, { method: "DELETE" });
+        const response = await fetch(`/api/leads/${id}`, { method: "DELETE" });
         if (response.ok) {
           setMessage("🗑️ Lead deleted!");
           await fetchLeads(); // re-fetch from backend so deleted record stays gone
@@ -211,14 +211,14 @@ function Leads() {
   const confirmConvert = async () => {
     try {
       // Try to delete lead from backend
-      await fetch(`http://localhost:8000/api/leads/${leadToConvert.id}`, { method: "DELETE" });
+      await fetch(`/api/leads/${leadToConvert.id}`, { method: "DELETE" });
     } catch (err) {
       console.error("API convert-delete failed:", err);
     }
 
     // Add to customers via API or localStorage
     try {
-      const response = await fetch("http://localhost:8000/api/customers", {
+      const response = await fetch("/api/customers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

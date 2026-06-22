@@ -34,7 +34,7 @@ function Tasks() {
   const fetchTasks = async () => {
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:8000/api/tasks");
+      const response = await fetch("/api/tasks");
       if (response.ok) {
         const data = await response.json();
         setTasks(data);
@@ -81,7 +81,7 @@ function Tasks() {
     e.preventDefault();
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:8000/api/tasks", {
+      const response = await fetch("/api/tasks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ title, priority, status: "Pending" }),
@@ -118,7 +118,7 @@ function Tasks() {
     const task = tasks.find(t => t.id === id);
     const newStatus = task.status === "Pending" ? "Completed" : "Pending";
     try {
-      const response = await fetch(`http://localhost:8000/api/tasks/${id}`, {
+      const response = await fetch(`/api/tasks/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...task, status: newStatus }),
@@ -140,7 +140,7 @@ function Tasks() {
   const deleteTask = async (id) => {
     if (!window.confirm("⚠️ Are you sure you want to delete this task?")) return;
     try {
-      const response = await fetch(`http://localhost:8000/api/tasks/${id}`, { method: "DELETE" });
+      const response = await fetch(`/api/tasks/${id}`, { method: "DELETE" });
       if (response.ok) {
         setMessage("🗑️ Task deleted!");
         await fetchTasks(); // re-fetch from backend

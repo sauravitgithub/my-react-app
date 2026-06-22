@@ -31,7 +31,7 @@ function Dashboard() {
   const fetchStats = async () => {
     try {
       setLoading(true);
-      const response = await fetch("http://localhost:8000/api/dashboard/stats");
+      const response = await fetch("/api/dashboard/stats");
       if (response.ok) {
         const data = await response.json();
         setStats({

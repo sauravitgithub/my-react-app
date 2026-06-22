@@ -6,7 +6,7 @@ import Leads from "./pages/Leads";
 import Tasks from "./pages/Tasks";
 import Meetings from "./pages/Meetings";
 
-const API = "http://localhost:8000";
+const API = "";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(() => !!localStorage.getItem("crm_token"));

@@ -36,7 +36,7 @@ function Meetings() {
   const fetchMeetings = async () => {
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:8000/api/meetings");
+      const response = await fetch("/api/meetings");
       if (response.ok) {
         const data = await response.json();
         setMeetings(data);
@@ -83,7 +83,7 @@ function Meetings() {
     e.preventDefault();
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:8000/api/meetings", {
+      const response = await fetch("/api/meetings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ clientName, date, time, type }),
@@ -118,7 +118,7 @@ function Meetings() {
   const deleteMeeting = async (id) => {
     if (!window.confirm("Are you sure you want to cancel this meeting?")) return;
     try {
-      const response = await fetch(`http://localhost:8000/api/meetings/${id}`, { method: "DELETE" });
+      const response = await fetch(`/api/meetings/${id}`, { method: "DELETE" });
       if (response.ok) {
         setMessage("🗑️ Meeting cancelled!");
         await fetchMeetings(); // re-fetch from backend

@@ -1,7 +1,7 @@
 // src/pages/Customers.jsx
 import React, { useState, useEffect } from "react";
 
-const BASE_URL = "http://localhost:8000";
+const BASE_URL = "";
 
 function Customers() {
   const [customers, setCustomers] = useState([]);
