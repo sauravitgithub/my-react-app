@@ -1,5 +1,8 @@
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+import os
 from sqlalchemy import create_engine, Column, Integer, String
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, Session
@@ -400,6 +403,22 @@ def init_db():
     finally:
         db.close()
 
+# ============================================
+# SERVE REACT FRONTEND
+# ============================================
+if os.path.exists("static"):
+    app.mount("/assets", StaticFiles(directory="static/assets"), name="assets")
+
+    # This catch-all route must be the last one defined
+    @app.get("/{catchall:path}")
+    def serve_react_app(catchall: str):
+        filepath = os.path.join("static", catchall)
+        if os.path.exists(filepath) and os.path.isfile(filepath):
+            return FileResponse(filepath)
+        return FileResponse("static/index.html")
+
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    # When running locally, default to 8000, but allow PORT env var
+    port = int(os.environ.get("PORT", 8000))
+    uvicorn.run(app, host="0.0.0.0", port=port)

@@ -1,22 +1,28 @@
-# Build stage
+# Build stage for React App
 FROM node:22-alpine AS build
 WORKDIR /app
 
-# Install dependencies
+# Install dependencies and build React app
 COPY package.json package-lock.json ./
 RUN npm ci
-
-# Copy source code and build the application
 COPY . .
 RUN npm run build
 
-# Production stage
-FROM nginx:alpine
-# Copy the custom nginx configuration
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Production stage for FastAPI
+FROM python:3.9-slim
+WORKDIR /app
 
-# Copy the built assets from the build stage
-COPY --from=build /app/dist /usr/share/nginx/html
+# Install backend dependencies
+COPY src/Backend/requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
+# Copy backend source code
+COPY src/Backend/ .
+
+# Copy built React app from the build stage into the static directory
+COPY --from=build /app/dist /app/static
+
+EXPOSE 8000
+
+# Run uvicorn on the PORT environment variable if present, else 8000
+CMD ["sh", "-c", "uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}"]

@@ -1,24 +1,14 @@
 version: '3.8'
 
 services:
-  api:
-    build:
-      context: ./src/Backend
-      dockerfile: Dockerfile
-    ports:
-      - "8000:8000"
-    volumes:
-      - sqlite_data:/app
-    restart: unless-stopped
-
   web:
     build:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "8080:80"
-    depends_on:
-      - api
+      - "8000:8000"
+    volumes:
+      - sqlite_data:/app
     restart: unless-stopped
     environment:
       - NODE_ENV=production
